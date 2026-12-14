@@ -589,7 +589,7 @@ const EXAM_N=EXAM.reduce((s,e)=>s+e[1],0),EXN=20;
 function gen(type,lv,seen){let last=null;
  for(let i=0;i<80;i++){const q=TYPES[type].g(lv);if(!q)continue;last=q;const k=q.text+q.fig+q.opts.join('');if(!seen.has(k)){seen.add(k);q.lv=lv;return q}}
  while(!last)last=TYPES[type].g(lv);last.lv=lv;return last}
-function buildExam(n){R=mul(n*7919+17);const LV=n<=5?[1,1,2]:n<=10?[1,2,2]:n<=15?[2,2,3]:[2,3,3],seen=new Set(),qs=[];
+function buildExam(n){R=mul(n*7919+17);const LV=n<=4?[1,1,2]:n<=10?[1,2,2]:n<=16?[2,2,2]:[2,2,3],seen=new Set(),qs=[];
  for(const [t,c] of EXAM)for(let i=0;i<c;i++)qs.push(gen(t,pick(LV),seen));
  const out=shuf(qs);R=Math.random;return out}
 function buildPractice(c,lv){R=Math.random;const ts=Object.keys(TYPES).filter(t=>c=='karisik'||TYPES[t].cat==c),seen=new Set();let order=[];
@@ -609,7 +609,7 @@ const TINT={mantik:['💡','#fff3d6'],gorsel:['👁️','#e6f0fd'],dikkat:['🔎
 const LVE=['🌱','🌤️','🚀'];
 function openLv(k){const c=CATS.find(x=>x.id==k);$('#lvTitle').innerHTML=`<span aria-hidden="true">${TINT[k][0]}</span>${c.n}`;$('#lvBtns').innerHTML=LVN.map((l,i)=>`<button type="button" class="lvb" data-c="${k}" data-l="${i+1}"><span class="e" aria-hidden="true">${LVE[i]}</span>${l}<small>10 soru</small></button>`).join('');$('#lvModal').hidden=false;$('#lvBtns button').focus()}
 function closeLv(){$('#lvModal').hidden=true}
-const exLevel=n=>n<=5?'Isınma':n<=10?'Orta':n<=15?'Zorlaşıyor':'Zor';
+const exLevel=n=>n<=4?'Isınma':n<=16?'Orta':'Zor';
 const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 const nextEx=()=>{for(let n=1;n<=EXN;n++)if(store.best[n]==null)return n;return 1};
 const hello=()=>{$('#hiName').textContent=store.name||'kâşif'};
