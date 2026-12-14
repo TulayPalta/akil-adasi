@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akıl Adası</title>
+<meta name="description" content="Akıl Adası: 3. sınıf öğrencileri için BİLSEM tarzı özgün alıştırmalar ve deneme sınavları.">
+<meta name="theme-color" content="#0f8f84">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3faf8,#0b1d22);--card:light-dark(#ffffff,#123039);--ink:light-dark(#163039,#e8f4f4);--mute:light-dark(#5b6f75,#a3bfc2);
+--sea:light-dark(#0f8f84,#18a999);--seaD:light-dark(#0a6b63,#0b4d47);--tag:light-dark(#0f8f84,#6fe0d3);--coral:#ff6b4a;--sun:light-dark(#ffc93c,#ffd866);
+--line:light-dark(#dfeeea,#1f4650);--tile:light-dark(#ffffff,#eef5f8);--soft:light-dark(#e8f6f2,#143b44);
+--grad:linear-gradient(120deg,#0f8f84 0%,#1b7fc4 100%);
+--sky1:light-dark(#7fd0f5,#0b2545);--sky2:light-dark(#d8f3ff,#1f4f73);--far:light-dark(#9fcfe0,#28546c);--cloud:light-dark(#ffffff,#2d5a78);
+--w1:light-dark(#2ea3c9,#14607e);--w2:light-dark(#0b7fa6,#0a4259);--ok:#1f9d63;--bad:#e2463a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 92% 0%,rgba(255,201,60,.16),transparent 32rem),var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.08;margin:0;font-weight:800}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+img,svg{max-width:100%}
+.shell{width:min(1180px,calc(100% - 32px));margin:0 auto}
+.band{padding-block:clamp(20px,3vw,40px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{min-height:76px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--ink);font:800 25px "Baloo 2",sans-serif;padding:0;min-height:44px}
+.brand .logo{width:44px;height:44px;border-radius:14px;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 14px rgba(15,143,132,.28)}
+.brand em{font-style:normal;color:var(--sea)}
+.stars{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:800;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.eyebrow{margin:0 0 6px;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--sea)}
+.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:32px 0 24px}
+.welcome h1{font-size:clamp(34px,5vw,48px)}
+.welcome h1 span{color:var(--sea)}
+.welcome .lead{margin:6px 0 0;color:var(--mute)}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.who label{font-weight:800;font-size:15px}
+.who input{font:inherit;font-size:16px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);min-height:44px;width:min(220px,100%);color:var(--ink);background:var(--card)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 20px rgba(22,48,57,.06)}
+.stat b{display:block;font:800 26px/1 "Baloo 2",sans-serif}
+.stat small{color:var(--mute);font-size:13px}
+.banner{background:var(--grad);color:#fff;border-radius:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;overflow:hidden;box-shadow:0 18px 40px rgba(15,110,120,.22)}
+.banner .txt{padding:clamp(24px,4vw,48px)}
+.banner .eyebrow{color:#fff;opacity:.85}
+.banner h2{font-size:clamp(32px,4.5vw,46px)}
+.banner p{max-width:32em;opacity:.95}
+.banner .pic{padding:clamp(12px,2vw,24px)}
+.pic svg{display:block;width:100%;height:auto;border-radius:22px}
+.go{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:10px 20px;min-height:48px;font-weight:800;font-size:17px;background:var(--coral);color:#fff;text-decoration:none;box-shadow:0 4px 0 #c94a2f}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.light{background:#fff;color:#0a6b63;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.btn.ghost{background:rgba(255,255,255,.16);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.45)}
+.btn:not(:disabled):active{transform:translateY(2px)}
+.sec{margin:44px 0}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 20px;flex-wrap:wrap;margin-bottom:16px}
+.sechead h2{font-size:clamp(26px,3.4vw,32px)}
+.sechead p{margin:0;color:var(--mute);font-size:15px;max-width:36em}
+.exams{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;text-align:left;min-height:44px;transition:transform .15s,box-shadow .15s}
+.ex b{display:block;font:800 20px "Baloo 2",sans-serif}
+.ex small{color:var(--mute);font-size:14px}
+.ex.done{border-color:var(--sea)}
+.ex:hover,.cat:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(22,48,57,.08)}
+.meter{display:block;height:8px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--sun)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.cat{background:var(--card);border-radius:20px;padding:16px;border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:transform .15s,box-shadow .15s}
+.cat .hd{display:flex;gap:14px;align-items:center}
+.cat .ci{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center}
+.cat .ci svg{width:40px;height:40px}
+.cat h3{font-size:22px}
+.cat p{margin:2px 0 0;color:var(--mute);font-size:14px;line-height:1.4}
+.lv{display:flex;gap:6px;margin-top:auto}
+.lv button{flex:1;border:1px solid var(--line);background:var(--soft);border-radius:12px;min-height:44px;font-weight:800;font-size:15px}
+.lv button:hover{background:var(--sea);border-color:var(--sea);color:#fff}
+.family{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px}
+.family h2{font-size:clamp(26px,3.4vw,32px);margin-bottom:8px}
+.family p{color:var(--mute);margin:0 0 14px}
+.family ul{margin:0;padding-left:20px}.family li{margin-bottom:8px}
+.family a{color:var(--sea);font-weight:800}
+.foot{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 28px;display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+@media(max-width:760px){.banner,.family{grid-template-columns:1fr}.banner .pic{order:-1;padding-bottom:0}.welcome{margin-top:22px}}
+/* quiz */
+.qwrap{max-width:900px}
+.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.qtop h2{font-size:clamp(26px,4vw,34px);margin-right:auto}
+.pill{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
+.sm{min-height:44px;padding:6px 14px;font-size:15px}
+.bar{flex-basis:100%;height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral);transition:width .3s}
+.qcard,.rv{background:var(--card);border-radius:22px;padding:clamp(16px,3vw,28px);border:2px solid var(--line)}
+.qtag{margin:0;color:var(--tag);font-weight:800;font-size:15px}
+.qtext{font-size:clamp(18px,2.4vw,21px);font-weight:800;margin:4px 0 16px}
+.fig{display:block;width:100%;height:auto;margin:0 auto 18px;background:var(--tile);border-radius:16px;padding:8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts.wide{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:600px){.opts.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:flex;align-items:center;gap:10px;background:var(--tile);color:#173042;border:3px solid #d6e2e8;border-radius:16px;padding:10px;min-height:58px;text-align:left;font-weight:800;font-size:19px}
+button.opt:not(.ok):not(.no):hover{border-color:var(--sea)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;background:#0b7fa6;color:#fff;display:grid;place-items:center;font-size:14px}
+.opt .v{flex:1;display:flex;justify-content:center}
+.opt .v svg{width:100%;height:auto;max-height:120px}
+.opt.sel{border-color:var(--coral);background:#fff1ec}
+.opt.ok{border-color:var(--ok);background:#dff5e8}.opt.ok .k{background:var(--ok)}
+.opt.no{border-color:var(--bad);background:#fde3df}.opt.no .k{background:var(--bad)}
+.why{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--soft)}
+.ic{width:1.6em;height:1.6em;vertical-align:middle}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+.nav .hint{color:var(--mute)}
+.nav .ask{font-weight:800;flex-basis:100%}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.dots button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:15px}
+.dots .a{background:var(--sea);color:#fff;border-color:var(--sea)}
+.dots .cur{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral)}
+.tbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;max-width:300px;margin:0 auto}
+.tbar i{display:block;height:100%;background:var(--coral);animation:drain linear forwards}
+@keyframes drain{from{width:100%}to{width:0}}
+.seq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 18px}
+.seq span{min-width:62px;padding:10px 8px;border-radius:14px;background:var(--tile);color:#173042;border:3px solid #d6e2e8;font:800 28px "Baloo 2",sans-serif;text-align:center}
+.seq .q,.ana .q{color:var(--coral);border-color:var(--coral)}
+.eqs{background:var(--tile);color:#173042;border-radius:16px;padding:14px;margin:0 0 18px;font:800 26px "Baloo 2",sans-serif;display:grid;gap:6px;justify-items:center}
+.eqs .ask{color:var(--coral)}
+.eqs .ic{width:38px;height:38px}
+.ana{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 12px;align-items:center;max-width:460px;margin:0 auto 18px}
+.ana span{background:var(--tile);color:#173042;border:3px solid #d6e2e8;border-radius:14px;padding:10px;text-align:center;font:800 22px "Baloo 2",sans-serif}
+.ana i{font-style:normal;font-size:26px;font-weight:800;color:var(--tag)}
+.facts{background:var(--soft);border-radius:16px;padding:14px 14px 14px 36px;margin:0 0 18px;font-size:19px;font-weight:700}
+.target{max-width:340px;margin:0 auto 18px;background:var(--soft);border-radius:16px;padding:10px}
+.target svg{display:block;width:100%;height:auto}
+/* results */
+.score{display:flex;gap:24px;align-items:center;flex-wrap:wrap;background:var(--grad);color:#fff;border-radius:22px;padding:clamp(18px,3vw,32px);margin-bottom:24px}
+.score .big{font:800 clamp(64px,10vw,96px)/1 "Baloo 2",sans-serif;color:var(--sun)}
+.score .big small{font-size:.4em;color:#fff}
+.score h2{font-size:clamp(28px,4vw,40px)}
+.score p{margin:6px 0}
+.h3{font-size:28px;margin:26px 0 12px}
+.bars{display:grid;gap:8px;max-width:640px}
+.row{display:grid;grid-template-columns:8em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:800}
+.track{height:16px;border-radius:8px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;background:var(--coral)}
+.rv{margin-bottom:14px}
+.all{font-size:20px;font-weight:800}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <button class="brand" type="button" data-a="home"><span class="logo"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><path d="M8 12 L11 2 L17 9Z M32 12 L29 2 L23 9Z" fill="#c98a5a"/><ellipse cx="20" cy="22" rx="15" ry="16" fill="#c98a5a"/><ellipse cx="20" cy="28" rx="9" ry="9" fill="#f1d6ae"/><circle cx="14" cy="17" r="6" fill="#fff"/><circle cx="26" cy="17" r="6" fill="#fff"/><circle cx="15" cy="17.5" r="3" fill="#1b2b34"/><circle cx="27" cy="17.5" r="3" fill="#1b2b34"/><path d="M18 22h4l-2 4z" fill="#ff9f1c"/></svg></span><span>akıl<em>adası</em></span></button>
+ <span class="stars"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><polygon points="12,1.5 15,8.5 22.5,9 16.8,14 18.6,21.5 12,17.5 5.4,21.5 7.2,14 1.5,9 9,8.5" fill="#ffc93c" stroke="#b07a00" stroke-width="1.2"/></svg><b id="starN">0</b> yıldız</span>
+</header>
+
+<main id="vhome">
+ <div class="welcome">
+  <div>
+   <p class="eyebrow">BİLSEM hazırlık · 3. sınıf</p>
+   <h1>Merhaba, <span id="hiName">kâşif</span>!</h1>
+   <p class="lead">Her gün biraz düşün, biraz oyna, biraz daha güçlen.</p>
+   <div class="who"><label for="name">Adın</label><input id="name" maxlength="20" placeholder="Adını yaz" autocomplete="off"></div>
+  </div>
+  <div class="stat"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><polygon points="12,1.5 15,8.5 34.5,9 16.8,14 18.6,21.5 12,17.5 5.4,21.5 7.2,14 1.5,9 9,8.5" fill="#ffc93c" stroke="#b07a00" stroke-width="1.2"/></svg><div><b id="doneN">0/20</b><small>deneme tamamlandı</small></div></div>
+ </div>
+
+ <section class="banner">
+  <div class="txt">
+   <p class="eyebrow">Deneme sınavları</p>
+   <h2>3. sınıf denemesine hazır mısın?</h2>
+   <p>20 deneme var ve her birinde 26 soru bulunur. Denemeler kolaydan zora doğru sıralanır. Sınav bitince cevapları açıklamalarıyla birlikte incelersin.</p>
+   <div class="go"><button class="btn light" type="button" data-a="go" id="goBtn">Deneme 1 ile başla</button><a class="btn ghost" href="#denemeler">Tüm denemeler</a></div>
+  </div>
+  <div class="pic">
+   <svg viewBox="0 0 520 360" role="img" aria-label="Denizin ortasında palmiyeli bir ada, adada kitap tutan bir baykuş, yanda yelkenli bir tekne">
+    <defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+    <linearGradient id="hsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w1)"/><stop offset="1" style="stop-color:var(--w2)"/></linearGradient></defs>
+    <rect width="520" height="360" fill="url(#hsky)"/>
+    <circle cx="430" cy="68" r="36" style="fill:var(--sun)"/>
+    <g style="fill:var(--cloud)"><ellipse cx="100" cy="66" rx="46" ry="15"/><ellipse cx="124" cy="54" rx="28" ry="18"/><ellipse cx="300" cy="44" rx="38" ry="12"/><ellipse cx="318" cy="36" rx="20" ry="11"/></g>
+    <g fill="none" stroke="#173042" stroke-width="2.5" stroke-linecap="round"><path d="M360 118 q8 -8 16 0 q8 -8 16 0"/><path d="M398 140 q6 -6 12 0 q6 -6 12 0"/></g>
+    <g transform="translate(176 110) rotate(-14)"><path d="M0 30 q-10 16 2 28 q12 12 -4 28" stroke="#173042" stroke-width="2" fill="none"/><polygon points="0,-28 19,0 0,30 -19,0" fill="#ff6b4a" stroke="#173042" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -28 V30 M-19 0 H19" stroke="#173042" stroke-width="1.5"/></g>
+    <path d="M10 222 Q70 176 140 222 Z" style="fill:var(--far)"/><path d="M372 222 Q428 194 486 222Z" style="fill:var(--far)"/>
+    <rect y="218" width="520" height="142" fill="url(#hsea)"/>
+    <ellipse cx="260" cy="262" rx="156" ry="18" fill="#d9a858"/>
+    <path d="M106 258 C150 212 370 212 414 258 C330 274 190 274 106 258Z" fill="#f6d28c"/>
+    <path d="M298 252 C300 214 304 176 318 142" stroke="#8a5a3c" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <g fill="#2f9e5b" stroke="#1f6e3e" stroke-width="2" stroke-linejoin="round"><path d="M318 140 C340 118 372 116 396 132 C370 128 344 134 318 148Z"/><path d="M318 140 C302 116 274 108 248 118 C276 122 298 132 314 148Z"/><path d="M318 140 C326 112 346 92 372 88 C352 104 334 122 322 148Z"/><path d="M318 140 C296 140 272 152 258 178 C282 160 300 152 318 148Z"/><path d="M318 140 C342 146 362 162 372 188 C352 168 336 156 318 148Z"/></g>
+    <circle cx="311" cy="150" r="6" fill="#7a4b2c"/><circle cx="323" cy="152" r="6" fill="#6a3f24"/>
+    <ellipse cx="214" cy="250" rx="32" ry="6" fill="#d9a858"/>
+    <path d="M188 192 L192 166 L206 186Z M240 192 L236 166 L222 186Z" fill="#8a5a3c"/>
+    <ellipse cx="214" cy="216" rx="31" ry="34" fill="#8a5a3c"/>
+    <ellipse cx="214" cy="228" rx="19" ry="20" fill="#f1d6ae"/>
+    <circle cx="202" cy="202" r="11" fill="#fff"/><circle cx="226" cy="202" r="11" fill="#fff"/>
+    <circle cx="204" cy="203" r="5" fill="#1b2b34"/><circle cx="228" cy="203" r="5" fill="#1b2b34"/><circle cx="206" cy="201" r="1.6" fill="#fff"/><circle cx="230" cy="201" r="1.6" fill="#fff"/>
+    <path d="M210 211 L218 211 L214 218Z" fill="#ff9f1c"/>
+    <path d="M190 234 L214 240 L238 234 L238 250 L214 256 L190 250Z" fill="#ff6b4a" stroke="#173042" stroke-width="2" stroke-linejoin="round"/><path d="M214 240 V256" stroke="#173042" stroke-width="2"/>
+    <g transform="translate(432 274)"><path d="M-38 0 H38 L26 16 H-26Z" fill="#fff" stroke="#173042" stroke-width="2"/><path d="M0 0 V-50" stroke="#173042" stroke-width="3"/><path d="M3 -48 L32 -8 H3Z" fill="#ff6b4a" stroke="#173042" stroke-width="2" stroke-linejoin="round"/></g>
+    <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"><path d="M36 300 q15 -8 30 0 t30 0"/><path d="M96 334 q15 -8 30 0 t30 0"/><path d="M324 318 q15 -8 30 0 t30 0"/><path d="M212 342 q15 -8 30 0 t30 0"/><path d="M440 334 q12 -7 24 0 t24 0"/></g>
+   </svg>
+  </div>
+ </section>
+
+ <section class="sec" id="konular">
+  <div class="sechead"><div><p class="eyebrow">Konu çalış</p><h2>Bir konu ve seviye seç</h2></div><p>Her turda 10 yeni soru gelir. Cevabını verince doğrusunu ve açıklamasını hemen görürsün.</p></div>
+  <div class="cats" id="cats"></div>
+ </section>
+
+ <section class="sec" id="denemeler">
+  <div class="sechead"><div><p class="eyebrow">Denemeler</p><h2>Bir deneme seç</h2></div><p>İlk denemeler ısınma içindir. Son denemeler en zor olanlardır.</p></div>
+  <div class="exams" id="exams"></div>
+ </section>
+
+ <section class="sec family">
+  <div><p class="eyebrow">Aileler için</p><h2>Nasıl çalışmalı?</h2><p>Kısa ve düzenli çalışmak, uzun ve yorucu çalışmaktan daha iyi sonuç verir.</p><button type="button" class="btn alt" data-a="reset" id="resetBtn">İlerlemeyi sıfırla</button></div>
+  <ul>
+   <li>Sorular 3. sınıf seviyesine göre hazırlanmış özgün alıştırmalardır. MEB'in resmî BİLSEM soruları değildir.</li>
+   <li>Konu çalışmasındaki sorular her turda yeniden üretilir, bu yüzden aynı konu tekrar tekrar çalışılabilir.</li>
+   <li>Günde bir konu turu ya da haftada bir iki deneme yeterlidir.</li>
+   <li>Yanlış cevaplardaki açıklamaları çocuğunuzla birlikte okuyun. Doğru cevaptan çok, nasıl düşünüldüğü önemlidir.</li>
+   <li>Hafıza sorularında şekiller birkaç saniye görünür, sonra kaybolur.</li>
+   <li>Yıldızlar ve deneme sonuçları yalnızca bu cihazdaki tarayıcıda saklanır. Hiçbir bilgi bir sunucuya gönderilmez.</li>
+   <li>BİLSEM ile ilgili resmî duyurular: <a href="https://orgm.meb.gov.tr">MEB Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü</a></li>
+  </ul>
+ </section>
+</main>
+
+<main id="vquiz" hidden><div class="band"><div class="wrap qwrap">
+ <div class="qtop"><h2 id="qtitle"></h2><span class="pill" id="qnum"></span><span class="pill" id="qtime">0:00</span><button class="btn alt sm" type="button" data-a="quit" id="quit">Çık</button><div class="bar"><i id="qbar"></i></div></div>
+ <div class="qcard" id="qcard"></div>
+ <div class="nav" id="qnav"></div>
+ <div class="dots" id="dots"></div>
+</div></div></main>
+
+<main id="vres" hidden><div class="band"><div class="wrap qwrap" id="res"></div></div></main>
+
+<footer class="foot"><span>Akıl Adası · Hazırlayan: Tülay</span><span>Sorular özgün alıştırmalardır; resmî MEB sorusu veya sınavı değildir.</span></footer>
+</div>
+
+<script>
+{
+/*GEN*/
+let R=Math.random;
+const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+const pick=a=>a[Math.floor(R()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s.charAt(0).toLocaleUpperCase('tr')+s.slice(1);
+const COL=['#e63946','#1d7fd1','#f4b400','#2a9d55','#8e44ad','#f77f00'];
+const CN=['kırmızı','mavi','sarı','yeşil','mor','turuncu'];
+const KN=['daire','kare','üçgen','yıldız','baklava','altıgen','ok'];
+const ST='#1b2b34';
+const f1=v=>+v.toFixed(1);
+const P=(x,y,r,n,inner=0,off=0)=>{const p=[],m=inner?n*2:n;for(let i=0;i<m;i++){const rr=inner&&i%2?r*inner:r,a=(-90+off+i*360/m)*Math.PI/180;p.push(f1(x+rr*Math.cos(a))+','+f1(y+rr*Math.sin(a)))}return p.join(' ')};
+const AR=[[0,-1.1],[.7,-.15],[.28,-.15],[.28,1],[-.28,1],[-.28,-.15],[-.7,-.15]];
+function shp(k,x,y,r,c){
+ const f=`fill="${COL[c]}" stroke="${ST}" stroke-width="${f1(Math.max(1.5,r/9))}" stroke-linejoin="round"`;
+ if(k==0)return `<circle cx="${x}" cy="${y}" r="${f1(r*.95)}" ${f}/>`;
+ const p=k==1?P(x,y,r*1.2,4,0,45):k==2?P(x,y+r*.2,r*1.15,3):k==3?P(x,y+r*.08,r*1.2,5,.45):k==4?`${x},${f1(y-r*1.15)} ${f1(x+r*.75)},${y} ${x},${f1(y+r*1.15)} ${f1(x-r*.75)},${y}`:k==5?P(x,y,r*1.05,6,0,30):AR.map(([a,b])=>f1(x+a*r)+','+f1(y+b*r)).join(' ');
+ return `<polygon points="${p}" ${f}/>`;
+}
+const LAY={1:[[0,0]],2:[[-.22,0],[.22,0]],3:[[0,-.2],[-.22,.2],[.22,.2]]};
+function item(it,cx,cy,s){const n=it.n||1,r=n==1?s*.3:s*.13;
+ return LAY[n].map(([dx,dy])=>{const x=f1(cx+dx*s),y=f1(cy+dy*s),b=shp(it.k,x,y,r,it.c);return it.r?`<g transform="rotate(${it.r} ${x} ${y})">${b}</g>`:b}).join('')}
+const sv=(w,h,b,mw)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" style="max-width:${mw||w}px" aria-hidden="true">${b}</svg>`;
+const ob=(b,vb='0 0 100 100')=>`<svg viewBox="${vb}" aria-hidden="true">${b}</svg>`;
+const box=(x,y,s,inner,q)=>`<rect x="${x+3}" y="${y+3}" width="${s-6}" height="${s-6}" rx="10" fill="${q?'#fff1cf':'#fff'}" stroke="${q?'#ff6b4a':'#c4d3da'}" stroke-width="2"/>`+(q?`<text x="${x+s/2}" y="${f1(y+s/2+s*.16)}" text-anchor="middle" font-size="${f1(s*.45)}" font-weight="800" fill="#ff6b4a" font-family="Nunito,sans-serif">?</text>`:inner);
+function Q(type,text,fig,right,wrongs,why,x={}){
+ const s=new Set([right]),w=[];
+ for(const v of wrongs)if(!s.has(v)&&w.length<3){s.add(v);w.push(v)}
+ if(w.length<3)return null;
+ const opts=shuf([right,...w]);
+ return {type,text,fig,opts,ans:opts.indexOf(right),why,...x};
+}
+const nw=(a,ex=[])=>[...shuf(ex),...shuf([a+1,a-1,a+2,a-2,a+3,a-3,a+10])].filter(v=>Number.isInteger(v)&&v>=0&&v!==a).map(String);
+const NM=[['Elif',"Elif'in","Elif'ten"],['Can',"Can'ın","Can'dan"],['Ece',"Ece'nin","Ece'den"],['Mert',"Mert'in","Mert'ten"],['Zeynep',"Zeynep'in","Zeynep'ten"],['Ali',"Ali'nin","Ali'den"],['Defne',"Defne'nin","Defne'den"],['Kerem',"Kerem'in","Kerem'den"],['Ada',"Ada'nın","Ada'dan"],['Arda',"Arda'nın","Arda'dan"],['Nil',"Nil'in","Nil'den"],['Ömer',"Ömer'in","Ömer'den"],['Asya',"Asya'nın","Asya'dan"],['Emir',"Emir'in","Emir'den"]];
+const fmt=(h,m)=>`${h}.${String(m).padStart(2,'0')}`;
+const addM=(h,m,d)=>{let t=((h%12)*60+m+d)%720;if(t<0)t+=720;return[Math.floor(t/60)||12,t%60]};
+
+/* Mantık: şekil örüntüsü */
+function vary(it){const v=[{...it,c:(it.c+ri(1,5))%6}];
+ if(it.k==6)[90,180,270,45].forEach(d=>v.push({...it,r:((it.r||0)+d)%360}));else v.push({...it,k:(it.k+ri(1,5))%6});
+ if(it.n)v.push({...it,n:it.n%3+1},{...it,n:(it.n+1)%3+1});return v}
+function gPattern(lv){
+ const t=pick(lv==1?['r2','r3']:lv==2?['r3','rot','two']:['rot2','grow','two']);
+ const ks=shuf([0,1,2,3,4,5]),cs=shuf([0,1,2,3,4,5]),st=pick(t=='rot'?[45,90]:[45,90,135]);
+ const f=i=>t=='r2'?{k:ks[i%2],c:cs[i%2]}:t=='r3'?{k:ks[i%3],c:cs[i%3]}:t=='two'?{k:ks[i%2],c:cs[i%3]}:t=='rot'?{k:6,c:cs[0],r:i*st%360}:t=='rot2'?{k:6,c:cs[i%2],r:i*st%360}:{k:ks[i%2],c:cs[0],n:i%3+1};
+ const seq=[...Array(7)].map((_,i)=>f(i)),a=seq[6],H=it=>ob(item(it,50,50,90));
+ const why={r2:'İki şekil sırayla tekrar ediyor. Yedinci sırada birinci şekil gelir.',r3:'Üç şekil sırayla tekrar ediyor. Yedinci sırada birinci şekil gelir.',two:`Şekil türü ikişerli, renk üçerli tekrar ediyor. Sıradaki şekil ${CN[a.c]} ${KN[a.k]}.`,rot:`Ok her adımda saat yönünde ${st} derece dönüyor.`,rot2:`Ok her adımda saat yönünde ${st} derece dönüyor, rengi de iki renk arasında değişiyor.`,grow:'Şekil sayısı 1, 2, 3 diye artıp yeniden başlıyor. Şekil türü de sırayla değişiyor.'}[t];
+ const fig=sv(560,80,seq.slice(0,6).map((it,i)=>box(i*80,0,80,item(it,i*80+40,40,72))).join('')+box(480,0,80,'',1));
+ return Q('oruntu','Örüntüde soru işaretinin yerine hangisi gelmeli?',fig,H(a),[...shuf(vary(a)),...seq.slice(0,6)].map(H),why,{wide:1});
+}
+/* Mantık: matris */
+function gMatrix(lv){
+ const ks=shuf([0,1,2,3,4,5]).slice(0,3),cs=shuf([0,1,2,3,4,5]).slice(0,3);
+ const f=(i,j)=>lv==1?{k:ks[i],c:cs[j]}:lv==2?{k:ks[(i+j)%3],c:cs[i]}:{k:ks[(i+j)%3],c:cs[(i+2*j)%3],n:j+1};
+ const mi=ri(0,2),mj=ri(0,2),a=f(mi,mj),H=it=>ob(item(it,50,50,90));
+ let b='';for(let i=0;i<3;i++)for(let j=0;j<3;j++)b+=box(j*100,i*100,100,item(f(i,j),j*100+50,i*100+50,88),i==mi&&j==mj);
+ const w=[];for(const k of ks)for(const c of cs)for(const n of(lv==3?[1,2,3]:[0]))w.push(n?{k,c,n}:{k,c});
+ const diff=it=>(it.k!=a.k)+(it.c!=a.c)+((it.n||0)!=(a.n||0));
+ const pool=shuf(w).filter(x=>diff(x)>0).sort((x,y)=>diff(x)-diff(y));
+ const why=lv==1?`Her satırdaki şekil aynı, her sütundaki renk aynı. Boş kutuya ${CN[a.c]} ${KN[a.k]} gelir.`:lv==2?`Her satırda üç şekil birer kez var ve her satırın tek bir rengi var. Eksik olan ${CN[a.c]} ${KN[a.k]}.`:`Her satırda ve her sütunda her şekil ve her renk bir kez var. Şekil sayısı sütuna göre 1, 2, 3 oluyor. Doğru cevap: ${a.n} tane ${CN[a.c]} ${KN[a.k]}.`;
+ return Q('matris','Soru işaretli kutuya hangisi gelmeli?',sv(300,300,b,320),H(a),pool.map(H),why,{wide:1});
+}
+/* Mantık: şekillerle işlem */
+function gHidden(lv){
+ const ks=shuf([0,1,2,3,4,5]).slice(0,3),cs=shuf([0,1,2,3,4,5]).slice(0,3);
+ const I=i=>`<svg class="ic" viewBox="0 0 40 40" aria-hidden="true">${shp(ks[i],20,20,14,cs[i])}</svg>`;
+ const a=ri(2,9),b=ri(2,9),c=ri(2,lv==3?5:9);let rows,why,ask=lv==1?1:2;
+ if(lv==1){rows=[[`${I(0)} + ${I(0)}`,2*a],[`${I(0)} + ${I(1)}`,a+b]];why=`${I(0)} + ${I(0)} = ${2*a} ise ${I(0)} = ${a}. ${a} + ${I(1)} = ${a+b} ise ${I(1)} = ${b}.`}
+ else if(lv==2){rows=[[`${I(0)} + ${I(0)} + ${I(0)}`,3*a],[`${I(0)} + ${I(1)}`,a+b],[`${I(1)} + ${I(2)}`,b+c]];why=`${I(0)} = ${3*a} ÷ 3 = ${a}. ${I(1)} = ${a+b} − ${a} = ${b}. ${I(2)} = ${b+c} − ${b} = ${c}.`}
+ else{rows=[[`${I(0)} + ${I(0)}`,2*a],[`${I(0)} + ${I(1)} + ${I(1)}`,a+2*b],[`${I(1)} × ${I(2)}`,b*c]];why=`${I(0)} = ${2*a} ÷ 2 = ${a}. ${I(1)} + ${I(1)} = ${a+2*b} − ${a} = ${2*b}, yani ${I(1)} = ${b}. ${I(2)} = ${b*c} ÷ ${b} = ${c}.`}
+ const ans=ask==1?b:c;
+ const fig=`<div class="eqs">${rows.map(([l,v])=>`<div>${l} = ${v}</div>`).join('')}<div class="ask">${I(ask)} = ?</div></div>`;
+ return Q('islem','Aynı şekiller hep aynı sayıyı gösteriyor. Soru işaretli şeklin değeri kaç?',fig,String(ans),nw(ans,[a,b,c].filter(v=>v!=ans)),why);
+}
+/* Mantık: denge */
+const FR={
+ karpuz:(x,y)=>`<circle cx="${x}" cy="${y}" r="17" fill="#2a9d55" stroke="${ST}" stroke-width="2"/><path d="M${x-8} ${y-14}q-5 14 0 28M${x+8} ${y-14}q5 14 0 28M${x} ${y-17}v34" stroke="#17683a" stroke-width="3" fill="none"/>`,
+ kavun:(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="17" ry="13" fill="#f4d35e" stroke="${ST}" stroke-width="2"/><path d="M${x-11} ${y}h22M${x} ${y-12}v24" stroke="#c9a227" stroke-width="2"/>`,
+ portakal:(x,y)=>`<circle cx="${x}" cy="${y+2}" r="13" fill="#f77f00" stroke="${ST}" stroke-width="2"/><circle cx="${x}" cy="${y-10}" r="2.5" fill="#2a9d55"/>`,
+ elma:(x,y)=>`<circle cx="${x}" cy="${y+3}" r="12" fill="#e63946" stroke="${ST}" stroke-width="2"/><path d="M${x} ${y-8}v-7" stroke="${ST}" stroke-width="2.5"/><path d="M${x+1} ${y-13}q7-6 12 0q-6 5-12 0z" fill="#2a9d55"/>`
+};
+function scale(L,A,Rn,B){const g=(n,F,cx)=>[...Array(n)].map((_,i)=>FR[F](f1(cx+(i-(n-1)/2)*38),34)).join('');
+ return `<svg class="fig" viewBox="0 0 492 84" style="max-width:520px" aria-hidden="true">${g(L,A,113)}${g(Rn,B,379)}<text x="246" y="46" text-anchor="middle" font-size="34" font-weight="800" fill="${ST}" font-family="Nunito,sans-serif">=</text><rect x="6" y="60" width="480" height="7" rx="3" fill="#8a5a3c"/><polygon points="246,62 228,82 264,82" fill="#5c3b26"/></svg>`}
+function gBalance(lv){
+ const [A,B,C]=pick([['karpuz','kavun','elma'],['karpuz','kavun','portakal'],['kavun','portakal','elma']]);
+ const p=ri(2,lv==1?5:lv==2?4:3),q=ri(2,lv==3?3:4),k=ri(2,3);
+ if(lv==1){const ans=k*p;return Q('terazi',`Terazi dengede. ${k} ${A} kaç ${C} ile aynı ağırlıkta olur?`,scale(1,A,p,C),String(ans),nw(ans,[p+k,p,ans+p]),`1 ${A}, ${p} ${C} ile aynı ağırlıkta. ${k} ${A} ise ${k} × ${p} = ${ans} ${C} eder.`)}
+ if(lv==2){const ans=p*q;return Q('terazi',`Teraziler dengede. 1 ${A} kaç ${C} ile aynı ağırlıkta olur?`,scale(1,A,p,B)+scale(1,B,q,C),String(ans),nw(ans,[p+q,q,ans+q]),`1 ${A} = ${p} ${B}. Her ${B} ${q} ${C} ettiği için ${p} × ${q} = ${ans} ${C}.`)}
+ const ans=k*p*q;
+ return Q('terazi',`Teraziler dengede. ${k} ${A} kaç ${C} ile aynı ağırlıkta olur?`,scale(2,A,2*p,B)+scale(1,B,q,C),String(ans),nw(ans,[2*p*q,p*q,k*(p+q),ans+q]),`2 ${A} = ${2*p} ${B} ise 1 ${A} = ${p} ${B}. 1 ${B} = ${q} ${C} olduğu için 1 ${A} = ${p*q} ${C}. ${k} ${A} = ${k} × ${p*q} = ${ans} ${C}.`);
+}
+/* Mantık: sıralama */
+function gOrder(lv){
+ const n=lv==3?5:4,ps=shuf(NM).slice(0,n);
+ const [big,small,q1,q2,q3,ord]=pick([['uzun','kısa','En uzun kim?','En kısa kim?','Boyu en uzun ikinci kişi kim?','En uzundan en kısaya'],['büyük','küçük','Yaşça en büyük kim?','Yaşça en küçük kim?','Yaşça en büyük ikinci kişi kim?','En büyükten en küçüğe']]);
+ let facts=[];for(let i=0;i<n-1;i++){const A=ps[i],B=ps[i+1];facts.push(lv==1||R()<.5?`${A[0]}, ${B[2]} daha ${big}.`:`${B[0]}, ${A[2]} daha ${small}.`)}
+ if(lv>1)facts=shuf(facts);
+ const qi=lv==1?ri(0,1):ri(0,2),ans=[ps[0],ps[n-1],ps[1]][qi][0];
+ return Q('sira',`Bilgileri oku. ${[q1,q2,q3][qi]}`,`<ul class="facts">${facts.map(f=>`<li>${f}</li>`).join('')}</ul>`,ans,shuf(ps.map(p=>p[0]).filter(x=>x!=ans)),`${ord}: ${ps.map(p=>p[0]).join(', ')}.`);
+}
+/* Görsel: parçalar */
+const norm=c=>{const mx=Math.min(...c.map(p=>p[0])),my=Math.min(...c.map(p=>p[1]));return c.map(p=>[p[0]-mx,p[1]-my,p[2]]).sort((a,b)=>a[1]-b[1]||a[0]-b[0])};
+const pkey=c=>c.map(p=>p.join(',')).join(';');
+const rot=c=>norm(c.map(([x,y,d])=>[-y,x,d]));
+const mir=c=>norm(c.map(([x,y,d])=>[-x,y,d]));
+const flip=c=>norm(c.map(([x,y,d])=>[x,-y,d]));
+const rots=c=>{const r=[c];for(let i=0;i<3;i++)r.push(rot(r[i]));return r};
+function polyo(k){
+ let c=[[0,0]],g=0;const has=(x,y)=>c.some(p=>p[0]==x&&p[1]==y);
+ while(c.length<k&&g++<300){const [x,y]=pick(c),[dx,dy]=pick([[1,0],[-1,0],[0,1],[0,-1]]),nx=x+dx,ny=y+dy;
+  if(has(nx,ny))continue;const xs=c.map(p=>p[0]).concat(nx),ys=c.map(p=>p[1]).concat(ny);
+  if(Math.max(...xs)-Math.min(...xs)>3||Math.max(...ys)-Math.min(...ys)>3)continue;c.push([nx,ny])}
+ c=c.map(p=>[p[0],p[1],0]);c[ri(0,c.length-1)][2]=1;return norm(c);
+}
+function drawP(c,col,x0=0,y0=0,S=100){
+ const w=Math.max(...c.map(p=>p[0]))+1,h=Math.max(...c.map(p=>p[1]))+1,s=S*.8/4,ox=x0+(S-w*s)/2,oy=y0+(S-h*s)/2;
+ return c.map(([x,y,d])=>`<rect x="${ox+x*s}" y="${oy+y*s}" width="${s}" height="${s}" fill="${col}" stroke="${ST}" stroke-width="2"/>`+(d?`<circle cx="${ox+x*s+s/2}" cy="${oy+y*s+s/2}" r="${f1(s*.26)}" fill="${ST}"/>`:'')).join('');
+}
+function gRotate(lv){
+ const b=polyo(lv+3),col=COL[ri(0,5)],rs=rots(b);
+ if(new Set(rs.map(pkey)).size<4)return null;
+ const m=mir(b);if(rs.some(r=>pkey(r)==pkey(m)))return null;
+ const D=c=>ob(drawP(c,col));
+ return Q('dondur','Üç şekil aynı parçanın döndürülmüş hâli. Hangisi farklı?','',D(pick(rots(m))),shuf(rs).map(D),'Diğer üç şekil döndürülünce birbirinin aynısı olur. Farklı olan şekil ise ters çevrilmiş, yani aynadaki hâli. Onu ne kadar döndürsen de diğerlerine benzemez.',{wide:1});
+}
+function gMirror(lv){
+ const b=polyo(lv==1?4:5),col=COL[ri(0,5)],hz=lv==3;
+ const ans=hz?flip(b):mir(b),others=[b,hz?mir(b):flip(b),rot(rot(b))];
+ if(new Set([ans,...others].map(pkey)).size<4)return null;
+ const D=c=>ob(drawP(c,col)),ln='stroke="#0b7fa6" stroke-width="4" stroke-dasharray="8 6"';
+ const fig=hz?sv(110,240,box(0,0,110,drawP(b,col,5,5))+`<line x1="4" y1="120" x2="106" y2="120" ${ln}/>`+box(0,130,110,'',1),150):sv(240,110,box(0,0,110,drawP(b,col,5,5))+`<line x1="120" y1="4" x2="120" y2="106" ${ln}/>`+box(130,0,110,'',1),300);
+ return Q('ayna',hz?'Ayna şeklin altında duruyor (kesikli çizgi). Şeklin aynadaki görüntüsü hangisi?':'Ayna şeklin sağında duruyor (kesikli çizgi). Şeklin aynadaki görüntüsü hangisi?',fig,D(ans),others.map(D),hz?'Ayna altta olunca şeklin üstü ile altı yer değiştirir, sağı ile solu aynı kalır.':'Ayna yanda olunca şeklin sağı ile solu yer değiştirir, üstü ile altı aynı kalır.',{wide:1});
+}
+/* Görsel: kâğıt katlama */
+const AH='<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6b4a"/></marker></defs>';
+const paper=(hs,x0=0,y0=0)=>`<rect x="${x0+5}" y="${y0+5}" width="100" height="100" rx="4" fill="#fff8e7" stroke="${ST}" stroke-width="2"/>`+hs.map(([x,y])=>`<circle cx="${x0+17.5+x*25}" cy="${y0+17.5+y*25}" r="7" fill="#5f7480"/>`).join('');
+const fl=(x0,d)=>d=='v'?`<line x1="${x0+55}" y1="5" x2="${x0+55}" y2="105" stroke="${ST}" stroke-width="2" stroke-dasharray="6 5"/><path d="M${x0+26} 62 Q${x0+55} 22 ${x0+84} 62" fill="none" stroke="#ff6b4a" stroke-width="3.5" marker-end="url(#ah)"/>`:`<line x1="${x0+5}" y1="55" x2="${x0+105}" y2="55" stroke="${ST}" stroke-width="2" stroke-dasharray="6 5"/><path d="M${x0+40} 26 Q${x0+82} 55 ${x0+40} 84" fill="none" stroke="#ff6b4a" stroke-width="3.5" marker-end="url(#ah)"/>`;
+const part=(x0,rg,hs)=>{const [x,y,w,h]=rg=='v'?[55,5,50,100]:rg=='h'?[5,55,100,50]:[55,55,50,50];return `<rect x="${x0+5}" y="5" width="100" height="100" rx="4" fill="none" stroke="#9fb2bb" stroke-width="1.5" stroke-dasharray="4 4"/><rect x="${x0+x}" y="${y}" width="${w}" height="${h}" fill="#fff8e7" stroke="${ST}" stroke-width="2"/>`+hs.map(([a,b])=>`<circle cx="${x0+17.5+a*25}" cy="${17.5+b*25}" r="7" fill="#5f7480"/>`).join('')};
+const arr=x=>`<path d="M${x} 55 h22" stroke="${ST}" stroke-width="3" marker-end="url(#ah)"/>`;
+function gFold(lv){
+ const md=lv==3?'b':pick(['v','h']),nh=lv==1?1:lv==2?2:ri(1,2),hs=[];
+ while(hs.length<nh){const x=md=='h'?ri(0,3):ri(2,3),y=md=='v'?ri(0,3):ri(2,3);if(!hs.some(p=>p[0]==x&&p[1]==y))hs.push([x,y])}
+ const mv=([x,y])=>[3-x,y],mh=([x,y])=>[x,3-y];
+ const U=(...a)=>{const m=new Map();a.flat().forEach(p=>m.set(p.join(),p));return[...m.values()].sort((p,q)=>p[1]-q[1]||p[0]-q[0])};
+ let right,wr;
+ if(md=='v'){right=U(hs,hs.map(mv));wr=[U(hs),U(hs,hs.map(mh)),U(hs,hs.map(([x,y])=>[x-2,y])),U(hs.map(mv))]}
+ else if(md=='h'){right=U(hs,hs.map(mh));wr=[U(hs),U(hs,hs.map(mv)),U(hs,hs.map(([x,y])=>[x,y-2])),U(hs.map(mh))]}
+ else{right=U(hs,hs.map(mv),hs.map(mh),hs.map(p=>mv(mh(p))));wr=[U(hs,hs.map(mv)),U(hs,hs.map(mh)),U(hs,hs.map(p=>mv(mh(p)))),U(hs)]}
+ const fig=md=='b'?sv(410,110,AH+paper([],0)+fl(0,'v')+arr(118)+part(150,'v',[])+fl(150,'h').replace(/M190 26 Q232 55 190 84/,'M232 22 Q262 55 232 88')+arr(268)+part(300,'b',hs),440):sv(260,110,AH+paper([],0)+fl(0,md)+arr(118)+part(150,md,hs),300);
+ const D=h=>ob(paper(h),'0 0 110 110');
+ return Q('katla',md=='b'?'Kâğıt önce dikey, sonra yatay çizgiden katlanıyor ve gösterilen yerden delikler açılıyor. Kâğıt açılınca nasıl görünür?':'Kâğıt kesikli çizgiden ikiye katlanıyor ve gösterilen yerden delik açılıyor. Kâğıt açılınca nasıl görünür?',fig,D(right),wr.map(D),md=='b'?'Kâğıt iki kez katlandığı için her delik dört kat kâğıttan geçer. Açınca her delikten dört tane olur ve hepsi katlama çizgilerine göre simetriktir.':'Katlanmış kâğıtta her delik iki kat kâğıttan geçer. Açınca deliğin bir eşi, katlama çizgisinin öbür yanında, çizgiye aynı uzaklıkta görünür.',{wide:1});
+}
+/* Dikkat */
+function gCount(lv){
+ const cols=lv==1?6:lv==2?7:8,rn=lv==3?5:4,n=lv==1?14:lv==2?20:28;
+ const kinds=shuf([0,1,2,3,4,5]).slice(0,lv==1?3:4),cs=shuf([0,1,2,3,4,5]).slice(0,lv==3?4:3);
+ const its=shuf([...Array(cols*rn).keys()]).slice(0,n).map(i=>{const k=pick(kinds);return{k,c:pick(cs),x:(i%cols)*50+25+ri(-6,6),y:Math.floor(i/cols)*50+25+ri(-6,6),r:lv==3?(k==2||k==3?ri(0,7)*45:k==4?ri(0,1)*90:0):0}});
+ const t=pick(its),ans=its.filter(o=>o.k==t.k&&o.c==t.c).length;
+ const b=its.map(o=>{const s=shp(o.k,o.x,o.y,14,o.c);return o.r?`<g transform="rotate(${o.r} ${o.x} ${o.y})">${s}</g>`:s}).join('');
+ return Q('say',`Resimde kaç tane ${CN[t.c]} ${KN[t.k]} var?`,sv(cols*50,rn*50,b,cols*64),String(ans),nw(ans,[ans+1,ans-1]),`Resimde ${ans} tane ${CN[t.c]} ${KN[t.k]} var. Satır satır, soldan sağa sayarsan hiçbirini atlamazsın.`);
+}
+function gMatch(lv){
+ const n=lv+2,card=[...Array(n)].map(()=>({k:ri(0,5),c:ri(0,5)}));
+ const D=c=>{const w=n*40+10;return `<svg viewBox="0 0 ${w} 50" aria-hidden="true"><rect x="2" y="2" width="${w-4}" height="46" rx="8" fill="#fff" stroke="#c4d3da" stroke-width="2"/>${c.map((o,i)=>shp(o.k,25+i*40,25,13,o.c)).join('')}</svg>`};
+ const ch=()=>{const c=card.map(o=>({...o})),i=ri(0,n-1),t=ri(0,2);
+  if(t==0)c[i].c=(c[i].c+ri(1,5))%6;else if(t==1)c[i].k=(c[i].k+ri(1,5))%6;else{const j=(i+ri(1,n-1))%n;[c[i],c[j]]=[c[j],c[i]]}return c};
+ return Q('ayni','Yukarıdaki kartın tıpatıp aynısı hangisi?',`<div class="target">${D(card)}</div>`,D(card),[...Array(15)].map(ch).map(D),'Doğru kartta şekiller, renkleri ve sıraları üstteki kartla aynı. Diğer kartlarda bir şeklin türü, rengi ya da yeri değişmiş.');
+}
+/* Hafıza */
+const PN=['sol üst','orta üst','sağ üst','sol orta','ortadaki','sağ orta','sol alt','orta alt','sağ alt'];
+function gMemory(lv){
+ const m=lv+3,ms=(lv+5)*1000,all=[];for(let k=0;k<6;k++)for(let c=0;c<6;c++)all.push({k,c});
+ const sh=shuf(all).slice(0,m),pos=shuf([0,1,2,3,4,5,6,7,8]).slice(0,m);
+ const grid=hl=>{let b='';for(let i=0;i<9;i++){const x=i%3*80,y=Math.floor(i/3)*80,h=hl===i;b+=`<rect x="${x+3}" y="${y+3}" width="74" height="74" rx="10" fill="${h?'#ffd2c7':'#fff'}" stroke="${h?'#ff6b4a':'#c4d3da'}" stroke-width="${h?5:2}"/>`}return b};
+ let b=grid();sh.forEach((o,i)=>b+=shp(o.k,pos[i]%3*80+40,Math.floor(pos[i]/3)*80+40,24,o.c));
+ const memo=sv(240,240,b,300),inS=o=>sh.some(s=>s.k==o.k&&s.c==o.c);
+ const near=shuf(all.filter(o=>!inS(o))).sort((x,y)=>sh.some(s=>s.k==y.k)-sh.some(s=>s.k==x.k));
+ const H=o=>ob(shp(o.k,50,50,30,o.c)),list=`Gösterilen şekiller: ${sh.map(o=>CN[o.c]+' '+KN[o.k]).join(', ')}.`,x={memo,ms,wide:1};
+ const t=pick(lv==1?['yok','var']:['yok','var','yer']);
+ if(t=='yok')return Q('hafiza','Az önce gördüğün şekillerden hangisi YOKTU?','',H(near[0]),shuf(sh).map(H),list,x);
+ if(t=='var')return Q('hafiza','Az önce gördüğün şekillerden hangisi VARDI?','',H(pick(sh)),near.map(H),list,x);
+ const i=ri(0,m-1),o=sh[i],G=p=>ob(grid(p),'0 0 240 240');
+ const other=[...shuf(pos.filter(p=>p!=pos[i])),...shuf([0,1,2,3,4,5,6,7,8].filter(p=>!pos.includes(p)))];
+ return Q('hafiza',`${cap(CN[o.c])} ${KN[o.k]} hangi kutudaydı?`,'',G(pos[i]),other.map(G),`${cap(CN[o.c])} ${KN[o.k]} ${PN[pos[i]]} kutudaydı.`,x);
+}
+/* Matematik */
+function gSeq(lv){
+ const t=pick(lv==1?['add','sub']:lv==2?['inc','alt','dbl']:['fib','two','x2p']),a=[];let why,ex=[];
+ if(t=='add'){const s=ri(2,9);let x=ri(1,30);for(let i=0;i<6;i++)a.push(x+i*s);why=`Her sayı bir öncekinden ${s} fazla.`;ex=[s,-s]}
+ if(t=='sub'){const s=ri(2,9);let x=ri(5*s+2,5*s+40);for(let i=0;i<6;i++)a.push(x-i*s);why=`Her sayı bir öncekinden ${s} eksik.`;ex=[s,-s]}
+ if(t=='inc'){const d=ri(1,3);a.push(ri(1,20));for(let i=1;i<6;i++)a.push(a[i-1]+d+i-1);why=`Sayılar arasındaki fark her adımda 1 artıyor: ${[0,1,2,3,4].map(i=>'+'+(d+i)).join(', ')}.`;ex=[1,-1]}
+ if(t=='alt'){const p=ri(4,9),q=ri(1,p-2);a.push(ri(10,40));for(let i=1;i<6;i++)a.push(a[i-1]+(i%2?p:-q));why=`Sayılar sırayla ${p} artıyor, ${q} azalıyor.`;ex=[p,-q,q]}
+ if(t=='dbl'){const x=ri(1,5);for(let i=0;i<6;i++)a.push(x*2**i);why='Her sayı bir öncekinin 2 katı.';ex=[2,-2]}
+ if(t=='fib'){a.push(ri(1,4),ri(1,5));for(let i=2;i<6;i++)a.push(a[i-1]+a[i-2]);why='Her sayı, kendinden önceki iki sayının toplamı.';ex=[1,-1]}
+ if(t=='two'){const x=ri(1,10),y=ri(20,40),p=ri(2,5),q=ri(2,5);for(let i=0;i<6;i++)a.push(i%2?y-(i-1)/2*q:x+i/2*p);why=`Birinci, üçüncü ve beşinci sayılar ${p} artarak; ikinci, dördüncü ve altıncı sayılar ${q} azalarak gidiyor.`;ex=[p,-q]}
+ if(t=='x2p'){a.push(ri(1,3));for(let i=1;i<6;i++)a.push(a[i-1]*2+1);why='Her sayı, bir öncekinin 2 katının 1 fazlası.';ex=[1,-1]}
+ const m=lv==1?ri(3,5):ri(1,5),ans=a[m];
+ const fig=`<div class="seq">${a.map((v,i)=>i==m?'<span class="q">?</span>':`<span>${v}</span>`).join('')}</div>`;
+ return Q('sayi','Soru işaretinin yerine hangi sayı gelmeli?',fig,String(ans),nw(ans,ex.map(e=>ans+e)),why);
+}
+const PR=[
+ [1,(n,g)=>{const a=ri(15,40),b=ri(3,a-5),c=ri(2,15),r=a-b+c;return[`${g} ${a} cevizi vardı. ${b} tanesini yedi, sonra ${c} ceviz daha buldu. Şimdi kaç cevizi var?`,r,`${a} − ${b} = ${a-b}. Sonra ${a-b} + ${c} = ${r}.`,[a+b+c,a-b-c]]}],
+ [1,()=>{const b=ri(2,6),q=ri(3,9),a=b*q;return[`Bir kutuda ${a} kalem var. Kalemler ${b} arkadaşa eşit olarak paylaştırılıyor. Her arkadaş kaç kalem alır?`,q,`${a} ÷ ${b} = ${q}.`,[q+b,a-b]]}],
+ [1,(n,g)=>{const t=ri(9,25),p=ri(2,t-1),r=t-p+1;return[`Bir sırada ${t} çocuk var. ${n} baştan ${p}. sırada duruyor. ${n} sondan kaçıncı sırada?`,r,`${g} arkasında ${t-p} çocuk var. Bu yüzden sondan ${t-p} + 1 = ${r}. sırada.`,[t-p,r+1],0,'.']}],
+ [1,()=>{const a=ri(3,9),b=ri(3,9);return[`Bir bahçede ${a} sıra lale var. Her sırada ${b} lale var. Bahçede toplam kaç lale var?`,a*b,`${a} × ${b} = ${a*b}.`,[a+b,a*b+a]]}],
+ [2,()=>{const a=ri(3,8),b=ri(4,9),c=ri(2,Math.floor(a*b/3)),r=a*b-c;return[`${a} kasanın her birinde ${b} elma var. Elmaların ${c} tanesi çürük çıktı. Kaç sağlam elma var?`,r,`${a} × ${b} = ${a*b}. ${a*b} − ${c} = ${r}.`,[a*b+c,a*b]]}],
+ [2,n=>{const q=ri(3,9),k=ri(2,5),c=q*k,p=c<20?20:c<50?50:100,r=p-c;return[`${n} ${p} lira ile kırtasiyeye gitti. Tanesi ${q} lira olan ${k} defter aldı. Kaç lirası kaldı?`,r,`${k} defter: ${k} × ${q} = ${c} lira. ${p} − ${c} = ${r} lira kaldı.`,[c,p-q]]}],
+ [2,()=>{const h=ri(1,10),m=pick([0,10,15,20,30,40,45]),d=pick([25,35,40,45,50,75,90]),r=fmt(...addM(h,m,d));return[`Bir film ${d} dakika sürüyor. Film başladığında saat ${fmt(h,m)} idi. Film bittiğinde saat kaç olur?`,r,`${fmt(h,m)} + ${d} dakika = ${r}. Unutma: 60 dakika 1 saattir.`,[d+10,d-10,d+60,d-60,d+5].map(e=>fmt(...addM(h,m,e))),1]}],
+ [2,n=>{const a=ri(7,10),b=ri(2,6),c=ri(2,6),r=a+b+c;return[`${n} ${a} yaşında. Ablası ondan ${b} yaş büyük. ${c} yıl sonra ablası kaç yaşında olur?`,r,`Ablası şimdi ${a} + ${b} = ${a+b} yaşında. ${c} yıl sonra ${a+b} + ${c} = ${r} yaşında olur.`,[a+c,a+b]]}],
+ [3,()=>{const t=ri(2,8),s=ri(2,8);return[`Bir çiftlikte tavuklar ve koyunlar var. Hepsinin toplam ${t+s} başı ve ${2*t+4*s} ayağı var. Kaç koyun var?`,s,`Hepsi tavuk olsaydı ${2*(t+s)} ayak olurdu. Fazladan ${2*s} ayak var. Her koyunun tavuktan 2 fazla ayağı olduğu için ${2*s} ÷ 2 = ${s} koyun var.`,[t,t+s,2*s]]}],
+ [3,()=>{const n=ri(5,12),d=pick([2,3,4,5,10]),r=(n-1)*d;return[`Düz bir yol boyunca ${n} ağaç dikildi. Yan yana iki ağaç arasında ${d} metre var. İlk ağaçtan son ağaca kaç metre vardır?`,r,`${n} ağacın arasında ${n-1} boşluk vardır. ${n-1} × ${d} = ${r} metre.`,[n*d,(n+1)*d,r-d]]}],
+ [3,()=>{const k=ri(2,5),p=ri(1,9),x=ri(3,12),v=k*x+p;return[`Aklımdan bir sayı tuttum. Bu sayının ${k} katının ${p} fazlası ${v}. Tuttuğum sayı kaçtır?`,x,`${v} − ${p} = ${k*x}. ${k*x} ÷ ${k} = ${x}.`,[Math.floor(v/k),v-p,x+p]]}],
+ [3,n=>{const a=ri(4,12),d=ri(3,9);return[`${n} her gün ${a} sayfa kitap okuyor. ${a*d} sayfalık bir kitabı kaç günde bitirir?`,d,`${a*d} ÷ ${a} = ${d} gün.`,[d+1,d-1,a]]}],
+ [3,(n,g,n2,g2)=>{const x=ri(5,20),k=ri(2,9);return[`${g} ${x+2*k} bilyesi, ${g2} ${x} bilyesi var. İkisinin bilyelerinin eşit olması için ${n} arkadaşına kaç bilye vermeli?`,k,`Aradaki fark ${2*k}. Farkın yarısını, yani ${k} bilyeyi verirse ikisinde de ${x+k} bilye olur.`,[2*k,k+1,k-1]]}]
+];
+function gProblem(lv){
+ const [A,B]=shuf(NM),f=pick(PR.filter(p=>p[0]==lv))[1];
+ const [t,a,w,x,str,u='']=f(A[0],A[1],B[0],B[1]);
+ return Q('problem',t,'',a+u,(str?x:nw(a,x)).map(v=>v+u),w);
+}
+function clock(h,m){let b=`<circle cx="100" cy="100" r="92" fill="#fff" stroke="${ST}" stroke-width="5"/>`;
+ for(let i=0;i<60;i++){const a=i*6*Math.PI/180,o=i%5?84:80;b+=`<line x1="${f1(100+o*Math.sin(a))}" y1="${f1(100-o*Math.cos(a))}" x2="${f1(100+88*Math.sin(a))}" y2="${f1(100-88*Math.cos(a))}" stroke="${ST}" stroke-width="${i%5?1:3}"/>`}
+ for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;b+=`<text x="${f1(100+66*Math.sin(a))}" y="${f1(100-66*Math.cos(a)+7)}" text-anchor="middle" font-size="20" font-weight="800" font-family="Nunito,sans-serif" fill="${ST}">${i}</text>`}
+ b+=`<line x1="100" y1="100" x2="100" y2="54" stroke="${ST}" stroke-width="8" stroke-linecap="round" transform="rotate(${f1((h%12+m/60)*30)} 100 100)"/><line x1="100" y1="100" x2="100" y2="24" stroke="#e63946" stroke-width="5" stroke-linecap="round" transform="rotate(${m*6} 100 100)"/><circle cx="100" cy="100" r="7" fill="${ST}"/>`;
+ return sv(200,200,b,240)}
+function gClock(lv){
+ const h=ri(1,12),m=lv==1?pick([0,15,30,45]):ri(0,11)*5,F=d=>fmt(...addM(h,m,d));
+ if(lv==1){const r=fmt(h,m);return Q('saat','Saat kaç?',clock(h,m),r,[fmt(m/5||12,h*5%60),F(60),F(-60),F(15),F(-15)],`Kısa kol (akrep) saati, uzun kırmızı kol (yelkovan) dakikayı gösterir. Yelkovan ${m/5||12} sayısında, yani ${m} dakika. Saat ${r}.`)}
+ if(lv==2){const d=pick([15,20,25,30,35,40,45,50]),r=F(d);return Q('saat',`Saatte gördüğün zamandan ${d} dakika sonra saat kaç olur?`,clock(h,m),r,[F(d+5),F(d-5),F(-d),F(d+60),F(d+10)],`Saat şu an ${fmt(h,m)}. ${d} dakika ekleyince ${r} olur.`)}
+ const d=pick([65,70,75,80,85,90,100,110]),s=pick([1,-1]),r=F(s*d),txt=`${Math.floor(d/60)} saat ${d%60} dakika`;
+ return Q('saat',s>0?`Saatte gördüğün zamandan ${txt} sonra saat kaç olur?`:`Saatte gördüğün zamandan ${txt} önce saat kaçtı?`,clock(h,m),r,[F(s*(d-60)),F(-s*d),F(s*(d+10)),F(s*(d-10))],`Saat şu an ${fmt(h,m)}. ${txt} ${s>0?'ekleyince':'çıkarınca'} ${r} olur.`);
+}
+/* Sözel */
+const ANA=[
+[1,"Kuş","Yuva","Arı","Kovan",["Bal","Çiçek","Kanat"],"Kuş yuvada yaşar, arı da kovanda yaşar."],
+[1,"Göz","Görmek","Kulak","Duymak",["Konuşmak","Koklamak","Ses"],"Gözle görürüz, kulakla duyarız."],
+[1,"Kalem","Yazmak","Makas","Kesmek",["Kâğıt","Boyamak","Keskin"],"Kalemle yazarız, makasla keseriz."],
+[1,"Balık","Yüzmek","Kuş","Uçmak",["Tüy","Ağaç","Yuva"],"Balık yüzer, kuş uçar."],
+[1,"Ayak","Ayakkabı","El","Eldiven",["Parmak","Çorap","Şapka"],"Ayağa ayakkabı, ele eldiven giyilir."],
+[1,"Kedi","Miyav","Köpek","Hav",["Kemik","Kulübe","Kuyruk"],"Kedi miyav, köpek hav diye ses çıkarır."],
+[1,"Sıcak","Soğuk","Uzun","Kısa",["Büyük","Boy","Geniş"],"Sıcak ile soğuk zıt anlamlıdır. Uzun ile kısa da zıt anlamlıdır."],
+[1,"Muz","Sarı","Domates","Kırmızı",["Sebze","Salata","Yuvarlak"],"Olgun muz sarı, olgun domates kırmızıdır."],
+[1,"Kuzey","Güney","Doğu","Batı",["Sağ","Yön","Güneş"],"Kuzeyin karşısı güney, doğunun karşısı batıdır."],
+[1,"Ateş","Sıcak","Buz","Soğuk",["Su","Kış","Erimek"],"Ateş sıcak, buz soğuktur."],
+[1,"Çok","Az","Erken","Geç",["Sabah","Saat","Önce"],"Çok ile az zıt anlamlıdır. Erken ile geç de zıt anlamlıdır."],
+[2,"Doktor","Hastane","Öğretmen","Okul",["Öğrenci","Ders","Kitap"],"Doktor hastanede, öğretmen okulda çalışır."],
+[2,"İnek","Buzağı","Koyun","Kuzu",["Süt","Yün","Keçi"],"İneğin yavrusu buzağı, koyunun yavrusu kuzudur."],
+[2,"Gece","Ay","Gündüz","Güneş",["Yıldız","Sabah","Bulut"],"Gece gökyüzünde Ay, gündüz Güneş parlar."],
+[2,"Fırıncı","Ekmek","Arı","Bal",["Çiçek","Kovan","Böcek"],"Fırıncı ekmek yapar, arı bal yapar."],
+[2,"Pazartesi","Salı","Ocak","Şubat",["Mart","Ay","Yıl"],"Pazartesiden sonra salı gelir, ocaktan sonra şubat gelir."],
+[2,"Kayak","Kar","Yüzme","Su",["Kum","Buz","Bisiklet"],"Kayak karda, yüzme suda yapılır."],
+[2,"Pilot","Uçak","Kaptan","Gemi",["Deniz","Liman","Dalga"],"Pilot uçağı, kaptan gemiyi yönetir."],
+[2,"Ayı","İn","At","Ahır",["Çayır","Nal","Eyer"],"Ayı inde, at ahırda barınır."],
+[2,"Ses","Kulak","Koku","Burun",["Çiçek","Parfüm","Ağız"],"Sesi kulakla, kokuyu burunla algılarız."],
+[2,"Hızlı","Tavşan","Yavaş","Kaplumbağa",["Aslan","Kuş","At"],"Tavşan hızlı, kaplumbağa yavaş hareket eder."],
+[2,"Elma","Meyve","Havuç","Sebze",["Turuncu","Tavşan","Toprak"],"Elma bir meyvedir, havuç bir sebzedir."],
+[3,"Ağaç","Orman","Kitap","Kütüphane",["Sayfa","Okumak","Yazar"],"Birçok ağaç bir arada orman olur. Birçok kitap bir arada kütüphane olur."],
+[3,"Sayfa","Kitap","Yaprak","Ağaç",["Toprak","Yeşil","Rüzgâr"],"Sayfa kitabın, yaprak da ağacın bir parçasıdır."],
+[3,"Saat","Zaman","Termometre","Sıcaklık",["Hastalık","Doktor","Cam"],"Saat zamanı, termometre sıcaklığı ölçer."],
+[3,"Dört","Kare","Üç","Üçgen",["Daire","Altı","Köşe"],"Karenin dört kenarı, üçgenin üç kenarı vardır."],
+[3,"Ressam","Tablo","Aşçı","Yemek",["Mutfak","Tencere","Lokanta"],"Ressam tablo yapar, aşçı yemek yapar."],
+[3,"Tavuk","Yumurta","İnek","Süt",["Çiftlik","Ot","Ahır"],"Tavuktan yumurta, inekten süt elde ederiz."],
+[3,"Okul","Öğrenci","Hastane","Hasta",["İlaç","Bina","Ambulans"],"Okula öğrenciler gelir, hastaneye hastalar gelir."],
+[3,"Arı","Böcek","Kartal","Kuş",["Yuva","Uçmak","Gaga"],"Arı bir böcektir, kartal bir kuştur."],
+[3,"Alçak","Yüksek","Sığ","Derin",["Su","Deniz","Kısa"],"Alçak ile yüksek zıt anlamlıdır. Sığ ile derin de zıt anlamlıdır."],
+[3,"Mum","Işık","Soba","Isı",["Odun","Kış","Ev"],"Mum ışık verir, soba ısı verir."],
+[3,"Tekerlek","Araba","Kanat","Uçak",["Pilot","Gökyüzü","Bulut"],"Tekerlek arabanın, kanat da uçağın bir parçasıdır."],
+[3,"Su","Bardak","Çorba","Kâse",["Kaşık","Sıcak","Sebze"],"Su bardağa, çorba kâseye konur."]
+];
+const ODD=[
+[1,"Havuç",["Elma","Armut","Kiraz"],"Elma, armut ve kiraz meyvedir. Havuç ise bir sebzedir."],
+[1,"Kare",["Kırmızı","Mavi","Yeşil"],"Kırmızı, mavi ve yeşil birer renktir. Kare ise bir şekildir."],
+[1,"Tren",["Uçak","Helikopter","Balon"],"Uçak, helikopter ve balon havada gider. Tren ise rayda gider."],
+[1,"Mart",["Pazartesi","Cuma","Pazar"],"Pazartesi, cuma ve pazar haftanın günleridir. Mart ise bir aydır."],
+[1,"Otobüs",["Gemi","Kayık","Sandal"],"Gemi, kayık ve sandal suda gider. Otobüs ise karada gider."],
+[1,"Yastık",["Kalem","Silgi","Defter"],"Kalem, silgi ve defter okul eşyasıdır. Yastık değildir."],
+[1,"Uzun",["Sıcak","Soğuk","Ilık"],"Sıcak, soğuk ve ılık sıcaklığı anlatır. Uzun ise boyu anlatır."],
+[1,"Resim",["Piyano","Gitar","Keman"],"Piyano, gitar ve keman müzik aletidir. Resim değildir."],
+[1,"7",["2","4","8"],"2, 4 ve 8 çift sayıdır. 7 ise tek sayıdır."],
+[2,"Çam",["Gül","Lale","Papatya"],"Gül, lale ve papatya çiçektir. Çam ise bir ağaçtır."],
+[2,"Hastane",["Doktor","Öğretmen","Hemşire"],"Doktor, öğretmen ve hemşire meslektir. Hastane ise bir yerdir."],
+[2,"Güneş",["Kar","Yağmur","Dolu"],"Kar, yağmur ve dolu gökyüzünden yağar. Güneş yağmaz."],
+[2,"Televizyon",["Kitap","Dergi","Gazete"],"Kitap, dergi ve gazete okunur. Televizyon ise izlenir."],
+[2,"Koyun",["Kuzu","Buzağı","Civciv"],"Kuzu, buzağı ve civciv hayvan yavrusudur. Koyun ise yetişkin bir hayvandır."],
+[2,"Metre",["Saat","Dakika","Saniye"],"Saat, dakika ve saniye zamanı ölçer. Metre ise uzunluğu ölçer."],
+[2,"Perşembe",["Ocak","Nisan","Temmuz"],"Ocak, nisan ve temmuz aydır. Perşembe ise bir gündür."],
+[2,"Dağ",["Deniz","Göl","Nehir"],"Deniz, göl ve nehir sudur. Dağ ise bir yer şeklidir."],
+[2,"Ayak",["Göz","Kulak","Burun"],"Göz, kulak ve burun başımızdadır. Ayak değildir."],
+[2,"Kaplumbağa",["Tavşan","Çita","At"],"Tavşan, çita ve at hızlı koşar. Kaplumbağa ise yavaş yürür."],
+[3,"Yunus",["Hamsi","Levrek","Alabalık"],"Hamsi, levrek ve alabalık balıktır. Yunus ise memelidir, yavrusunu emzirir."],
+[3,"Daire",["Üçgen","Kare","Dikdörtgen"],"Üçgen, kare ve dikdörtgenin köşeleri vardır. Dairenin köşesi yoktur."],
+[3,"Örümcek",["Arı","Kelebek","Sinek"],"Arı, kelebek ve sinek altı bacaklı böceklerdir. Örümceğin ise sekiz bacağı vardır."],
+[3,"25",["12","15","21"],"12, 15 ve 21 sayıları 3'ün katıdır. 25 ise değildir."],
+[3,"Muz",["Limon","Portakal","Mandalina"],"Limon, portakal ve mandalina turunçgildir, yani narenciyedir. Muz değildir."],
+[3,"Kaşık",["Bardak","Tabak","Kâse"],"Bardak, tabak ve kâse içine yiyecek ya da içecek konan kaplardır. Kaşık bir kap değildir."]
+];
+const lvPick=(L,lv)=>pick(L.filter(x=>x[0]==lv));
+function gAna(lv){const [,a,b,c,d,w,why]=lvPick(ANA,lv);
+ return Q('analoji','İlk iki kelime arasındaki ilişkiyi bul. Aynı ilişkiye göre soru işaretinin yerine hangisi gelir?',`<div class="ana"><span>${a}</span><i>→</i><span>${b}</span><span>${c}</span><i>→</i><span class="q">?</span></div>`,d,shuf(w),why)}
+function gOdd(lv){const [,o,w,why]=lvPick(ODD,lv);return Q('farkli','Hangi kelime diğerlerinden farklı?','',o,shuf(w),why)}
+
+const TYPES={
+ oruntu:{n:'Şekil örüntüsü',g:gPattern,cat:'mantik'},matris:{n:'Matris',g:gMatrix,cat:'mantik'},islem:{n:'Şekillerle işlem',g:gHidden,cat:'mantik'},terazi:{n:'Denge',g:gBalance,cat:'mantik'},sira:{n:'Sıralama',g:gOrder,cat:'mantik'},
+ dondur:{n:'Döndürme',g:gRotate,cat:'gorsel'},ayna:{n:'Ayna görüntüsü',g:gMirror,cat:'gorsel'},katla:{n:'Kâğıt katlama',g:gFold,cat:'gorsel'},
+ say:{n:'Sayma',g:gCount,cat:'dikkat'},ayni:{n:'Aynısını bul',g:gMatch,cat:'dikkat'},
+ hafiza:{n:'Hafıza',g:gMemory,cat:'hafiza'},
+ sayi:{n:'Sayı örüntüsü',g:gSeq,cat:'matematik'},problem:{n:'Problem',g:gProblem,cat:'matematik'},saat:{n:'Saat',g:gClock,cat:'matematik'},
+ analoji:{n:'İlişki kurma',g:gAna,cat:'sozel'},farkli:{n:'Farklı olan',g:gOdd,cat:'sozel'}
+};
+const CATS=[
+ {id:'mantik',n:'Mantık',d:'Şekil örüntüsü, matris, şekillerle işlem, denge ve sıralama.',i:[{k:3,c:2},{k:2,c:0},{k:0,c:1}]},
+ {id:'gorsel',n:'Görsel',d:'Döndürme, ayna görüntüsü ve kâğıt katlama.',i:[{k:6,c:1},{k:6,c:1,r:90},{k:6,c:5,r:180}]},
+ {id:'dikkat',n:'Dikkat',d:'Şekil sayma ve tıpatıp aynısını bulma.',i:[{k:0,c:0},{k:0,c:0},{k:1,c:1}]},
+ {id:'hafiza',n:'Hafıza',d:'Şekilleri ve yerlerini birkaç saniyede aklında tut.',i:[{k:5,c:4},{k:4,c:3},{k:3,c:2}]},
+ {id:'matematik',n:'Matematik',d:'Sayı örüntüleri, problemler ve saat okuma.',i:[{k:1,c:3},{k:0,c:5},{k:2,c:1}]},
+ {id:'sozel',n:'Sözel',d:'Kelimeler arasındaki ilişkiyi ve farklı olanı bulma.',i:[{k:4,c:0},{k:5,c:2},{k:0,c:4}]},
+ {id:'karisik',n:'Karışık',d:'Her konudan karışık sorular.',i:[{k:3,c:0},{k:1,c:1},{k:5,c:3}]}
+];
+const EXAM=[['oruntu',2],['matris',2],['islem',2],['terazi',1],['sira',2],['dondur',2],['ayna',1],['katla',2],['say',1],['ayni',1],['hafiza',2],['sayi',2],['problem',2],['saat',1],['analoji',2],['farkli',1]];
+const EXAM_N=EXAM.reduce((s,e)=>s+e[1],0),EXN=20;
+function gen(type,lv,seen){let last=null;
+ for(let i=0;i<80;i++){const q=TYPES[type].g(lv);if(!q)continue;last=q;const k=q.text+q.fig+q.opts.join('');if(!seen.has(k)){seen.add(k);q.lv=lv;return q}}
+ while(!last)last=TYPES[type].g(lv);last.lv=lv;return last}
+function buildExam(n){R=mul(n*7919+17);const LV=n<=5?[1,1,2]:n<=10?[1,2,2]:n<=15?[2,2,3]:[2,3,3],seen=new Set(),qs=[];
+ for(const [t,c] of EXAM)for(let i=0;i<c;i++)qs.push(gen(t,pick(LV),seen));
+ const out=shuf(qs);R=Math.random;return out}
+function buildPractice(c,lv){R=Math.random;const ts=Object.keys(TYPES).filter(t=>c=='karisik'||TYPES[t].cat==c),seen=new Set();let order=[];
+ while(order.length<10)order=order.concat(shuf(ts));
+ return order.slice(0,10).map(t=>gen(t,lv,seen))}
+/*END*/
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='akil-adasi-3';
+let store={name:'',stars:0,best:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s=='object')store={...store,...s,best:{...(s.best||{})}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+let quiz=null,view='home',memoT=0,ask=false,quitAsk=false,resetAsk=false;
+const LVN=['Kolay','Orta','Zor'];
+const TINT={mantik:'#fff1d6',gorsel:'#e4efff',dikkat:'#dff5ea',hafiza:'#fde6ee',matematik:'#ffe7df',sozel:'#ece6ff',karisik:'#dcf3f6'};
+const exLevel=n=>n<=5?'Isınma':n<=10?'Orta':n<=15?'Zorlaşıyor':'Zor';
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const nextEx=()=>{for(let n=1;n<=EXN;n++)if(store.best[n]==null)return n;return 1};
+const hello=()=>{$('#hiName').textContent=store.name||'kâşif'};
+
+function show(v){view=v;['home','quiz','res'].forEach(x=>$('#v'+x).hidden=x!=v);$('#starN').textContent=store.stars;
+ if(v=='home')rh();if(v=='quiz')rq();if(v=='res')rr();window.scrollTo(0,0)}
+function rh(){
+ if(document.activeElement!==$('#name'))$('#name').value=store.name||'';hello();
+ $('#goBtn').textContent=`Deneme ${nextEx()} ile başla`;
+ $('#doneN').textContent=`${Object.keys(store.best).length}/${EXN}`;
+ $('#resetBtn').textContent=resetAsk?'Emin misiniz? Sıfırla':'İlerlemeyi sıfırla';
+ $('#exams').innerHTML=[...Array(EXN)].map((_,i)=>{const n=i+1,b=store.best[n];return `<button type="button" class="ex${b!=null?' done':''}" data-n="${n}"><b>Deneme ${n}</b><small>${exLevel(n)} · ${b!=null?`en iyi ${b}/${EXAM_N}`:'çözülmedi'}</small><span class="meter"><i style="width:${b!=null?Math.round(b/EXAM_N*100):0}%"></i></span></button>`}).join('');
+ $('#cats').innerHTML=CATS.map(c=>`<div class="cat"><div class="hd"><span class="ci" style="background:${TINT[c.id]}"><svg viewBox="0 0 52 52" aria-hidden="true">${item(c.i[0],26,26,46)}</svg></span><div><h3>${c.n}</h3><p>${c.d}</p></div></div><div class="lv">${LVN.map((l,i)=>`<button type="button" data-c="${c.id}" data-l="${i+1}">${l}</button>`).join('')}</div></div>`).join('');
+}
+function startExam(n){quiz={mode:'exam',n,title:`Deneme ${n}`,qs:buildExam(n),ans:Array(EXAM_N).fill(null),i:0,t0:Date.now()};ask=false;show('quiz')}
+function startPractice(c,l){const cn=CATS.find(x=>x.id==c).n;quiz={mode:'pr',c,l,title:`${cn} · ${LVN[l-1]}`,qs:buildPractice(c,l),ans:Array(10).fill(null),i:0,t0:Date.now()};show('quiz')}
+function tick(){if(view=='quiz'&&quiz)$('#qtime').textContent=mmss(Math.round((Date.now()-quiz.t0)/1000))}
+function rq(){
+ clearTimeout(memoT);const z=quiz,q=z.qs[z.i],a=z.ans[z.i],ex=z.mode=='exam',n=z.qs.length;
+ $('#qtitle').textContent=z.title;$('#qnum').textContent=`Soru ${z.i+1} / ${n}`;$('#qbar').style.width=((z.i+1)/n*100)+'%';
+ $('#quit').textContent=quitAsk?'Emin misin? Çık':'Çık';tick();
+ const card=$('#qcard'),nav=$('#qnav');
+ $('#dots').innerHTML=ex?z.qs.map((_,j)=>`<button type="button" class="${z.ans[j]!=null?'a':''}${j==z.i?' cur':''}" data-d="${j}" aria-label="Soru ${j+1}">${j+1}</button>`).join(''):'';
+ if(q.memo&&!q.seen){
+  card.innerHTML=`<p class="qtag">Hafıza</p><p class="qtext">Şekilleri ve yerlerini aklında tut. Birazdan kaybolacaklar!</p>${q.memo}<div class="tbar"><i style="animation-duration:${q.ms}ms"></i></div>`;
+  nav.innerHTML=`<span></span><button type="button" class="btn" data-a="seen">Hazırım</button>`;
+  memoT=setTimeout(()=>{q.seen=1;rq()},q.ms);return}
+ const done=!ex&&a!=null;
+ const cls=j=>ex?(a===j?' sel':''):done?(j==q.ans?' ok':j===a?' no':''):'';
+ card.innerHTML=`<p class="qtag">${TYPES[q.type].n}</p><p class="qtext">${q.text}</p>${q.fig}<div class="opts${q.wide?' wide':''}">${q.opts.map((o,j)=>`<button type="button" class="opt${cls(j)}" data-j="${j}"><span class="k">${'ABCD'[j]}</span><span class="v">${o}</span></button>`).join('')}</div>${done?`<div class="why"><b>${a==q.ans?'Doğru!':`Doğru cevap ${'ABCD'[q.ans]}.`}</b> ${q.why}</div>`:''}`;
+ if(ex){const bl=z.ans.filter(x=>x==null).length;
+  nav.innerHTML=ask?`<span class="ask">${bl} soru boş. Denemeyi bitirmek istiyor musun?</span><button type="button" class="btn alt" data-a="no">Devam et</button><button type="button" class="btn" data-a="yes">Evet, bitir</button>`
+   :`<button type="button" class="btn alt" data-a="prev"${z.i==0?' disabled':''}>Önceki</button>${z.i<n-1?`<button type="button" class="btn alt" data-a="next">${a==null?'Boş bırak':'Sonraki'}</button>`:''}<button type="button" class="btn" data-a="fin">Bitir</button>`}
+ else nav.innerHTML=done?`<span></span><button type="button" class="btn" data-a="next">${z.i==n-1?'Sonuçları gör':'Sonraki soru'}</button>`:'<span class="hint">Cevabını seçmek için bir seçeneğe dokun.</span>';
+}
+function choose(j){const z=quiz,q=z.qs[z.i];
+ if(z.mode=='exam'){z.ans[z.i]=j;ask=false;rq();return}
+ if(z.ans[z.i]!=null)return;z.ans[z.i]=j;if(j==q.ans){store.stars++;save();$('#starN').textContent=store.stars}rq()}
+function finish(){const z=quiz;z.t1=Date.now();ask=false;
+ if(z.mode=='exam'){const ok=z.qs.filter((q,i)=>z.ans[i]===q.ans).length;store.stars+=ok;store.best[z.n]=Math.max(store.best[z.n]??0,ok);save()}
+ show('res')}
+function rr(){const z=quiz,n=z.qs.length,ok=z.qs.filter((q,i)=>z.ans[i]===q.ans).length,bl=z.ans.filter(x=>x==null).length,wr=n-ok-bl,r=ok/n;
+ let msg=r>=.85?'Harika iş çıkardın!':r>=.6?'Çok iyi gidiyorsun!':r>=.4?'Güzel bir başlangıç!':'Pes etmek yok, her deneme seni güçlendirir!';
+ if(store.name)msg=msg.replace(/!$/,`, ${esc(store.name)}!`);
+ const sec=Math.round(((z.t1||Date.now())-z.t0)/1000),by={};
+ z.qs.forEach((q,i)=>{const c=TYPES[q.type].cat;by[c]=by[c]||[0,0];by[c][1]++;if(z.ans[i]===q.ans)by[c][0]++});
+ const bars=CATS.filter(c=>by[c.id]).map(c=>{const[a,b]=by[c.id];return `<div class="row"><span>${c.n}</span><div class="track"><i style="width:${a/b*100}%"></i></div><b>${a}/${b}</b></div>`}).join('');
+ const rev=z.qs.map((q,i)=>[q,i]).filter(([q,i])=>z.ans[i]!==q.ans).map(([q,i])=>`<article class="rv"><p class="qtag">Soru ${i+1} · ${TYPES[q.type].n}${z.ans[i]==null?' · boş bırakıldı':''}</p><p class="qtext">${q.text}</p>${q.memo||''}${q.fig}<div class="opts${q.wide?' wide':''}">${q.opts.map((o,j)=>`<div class="opt${j==q.ans?' ok':j===z.ans[i]?' no':''}"><span class="k">${'ABCD'[j]}</span><span class="v">${o}</span></div>`).join('')}</div><div class="why"><b>Doğru cevap ${'ABCD'[q.ans]}.</b> ${q.why}</div></article>`).join('');
+ $('#res').innerHTML=`<div class="score"><div class="big">${ok}<small>/${n}</small></div><div><h2>${msg}</h2><p>${esc(z.title)} · Doğru ${ok}, yanlış ${wr}, boş ${bl} · Süre ${mmss(sec)}</p><p>${ok} yıldız kazandın.</p><div class="go"><button type="button" class="btn" data-a="again">Bir daha dene</button><button type="button" class="btn alt" data-a="back">Ana sayfa</button></div></div></div><h3 class="h3">Konulara göre</h3><div class="bars">${bars}</div>${z.mode=='exam'&&rev?'':''}${rev?`<h3 class="h3">Yanlış ve boş bıraktığın sorular</h3>${rev}`:'<p class="all">Hiç yanlışın yok. Tebrikler!</p>'}`;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset,a=d.a;
+ if(a!='quit'&&a!='home'&&quitAsk){quitAsk=false;if(view=='quiz')$('#quit').textContent='Çık'}
+ if(a!='reset'&&resetAsk){resetAsk=false;$('#resetBtn').textContent='İlerlemeyi sıfırla'}
+ if(d.n){startExam(+d.n);return}
+ if(d.c){startPractice(d.c,+d.l);return}
+ if(d.j!=null&&t.classList.contains('opt')){choose(+d.j);return}
+ if(d.d!=null){quiz.i=+d.d;ask=false;rq();return}
+ const z=quiz;
+ switch(a){
+  case 'seen':z.qs[z.i].seen=1;rq();break;
+  case 'prev':if(z.i>0){z.i--;ask=false;rq()}break;
+  case 'next':if(z.i<z.qs.length-1){z.i++;ask=false;rq()}else finish();break;
+  case 'fin':if(z.ans.some(x=>x==null)){ask=true;rq()}else finish();break;
+  case 'yes':finish();break;
+  case 'no':ask=false;rq();break;
+  case 'home':case 'quit':
+   if(view=='quiz'){if(quitAsk){quitAsk=false;clearTimeout(memoT);quiz=null;show('home')}else{quitAsk=true;$('#quit').textContent='Emin misin? Çık';$('#quit').focus()}}
+   else show('home');break;
+  case 'go':startExam(nextEx());break;
+  case 'again':z.mode=='exam'?startExam(z.n):startPractice(z.c,z.l);break;
+  case 'back':quiz=null;show('home');break;
+  case 'reset':if(resetAsk){resetAsk=false;store={name:store.name,stars:0,best:{}};save();show('home')}else{resetAsk=true;t.textContent='Emin misiniz? Sıfırla'}break;
+ }
+});
+$('#name').addEventListener('input',e=>{store.name=e.target.value.trim().slice(0,20);save();hello()});
+setInterval(tick,1000);
+window.claude?.hot?.snapshot?.(()=>({quiz,view}));
+const start=d=>{if(d&&d.quiz&&(d.view=='quiz'||d.view=='res')){quiz=d.quiz;show(d.view)}else show('home')};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
